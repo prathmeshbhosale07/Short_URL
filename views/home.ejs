@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .container{
+            width:100%;
+            max-width:900px;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+            margin-bottom:25px;
+        }
+
+        input{
+            flex:1;
+            padding:12px;
+            border-radius:6px;
+            border:1px solid #ccc;
+            font-size:14px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#667eea;
+        }
+
+        button{
+            padding:12px 18px;
+            border:none;
+            border-radius:6px;
+            background:#667eea;
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s ease;
+        }
+
+        button:hover{
+            background:#5a67d8;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:10px;
+        }
+
+        th{
+            background:#f4f6fb;
+            padding:12px;
+            text-align:left;
+            font-size:14px;
+        }
+
+        td{
+            padding:12px;
+            border-top:1px solid #eee;
+            font-size:14px;
+        }
+
+        tr:hover{
+            background:#f9f9f9;
+        }
+
+        .empty{
+            text-align:center;
+            padding:20px;
+            color:#666;
+        }
+
+        a{
+            color:#667eea;
+            text-decoration:none;
+            font-weight:500;
+        }
+
+        a:hover{
+            text-decoration:underline;
+        }
+
+        @media(max-width:600px){
+            form{
+                flex-direction:column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔗 URL Shortener</h1>
+
+    <form method="POST" action="/url">
+        <input 
+            type="text" 
+            name="url" 
+            placeholder="Enter your original URL (https://example.com)" 
+            required
+        >
+        <button type="submit">Generate</button>
+    </form>
+
+    <% if (urls && urls.length > 0) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Short Link</th>
+                    <th>Original URL</th>
+                    <th>Clicks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% urls.forEach((url, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td>
+                            <a href="/url/<%= url.ShortID %>" target="_blank">
+                                <%= url.ShortID %>
+                            </a>
+                        </td>
+                        <td><%= url.redirectURL %></td>
+                        <td><%= url.visitHistory.length %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <div class="empty">
+            No URLs created yet. Start by adding one above 🚀
+        </div>
+    <% } %>
+
+</div>
+
+</body>
+</html>

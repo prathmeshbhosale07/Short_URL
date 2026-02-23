@@ -14,7 +14,8 @@ async function handleGenerateNewShortURL(req, res) {
     visitHistory: [],
   });
 
-  return res.json({ id: shortID });
+  return res.redirect("/");
+  
 }
 
 async function handleGetAnalytics(req, res) {
